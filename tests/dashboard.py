@@ -31,6 +31,16 @@ with sync_playwright() as p:
    assert page.locator('article a').get_attribute('href')=='https://hospital-ghost-escape.netlify.app'
    assert page.locator('article small').inner_text()=='Horror · Больница призраков'
    assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
+  for query, slug in [
+   ('Жизнь кота', 'cat-life'), ('Проклятый аквапарк', 'cursed-waterpark'),
+   ('Лапки за печеньку', 'cookie-paws'), ('Битва за диван', 'diez-vs-jasmine'),
+   ('Диез и комары', 'mosquito-chase'), ('Lava Jump', 'lava-jump'),
+   ('Саксофон', 'big-concert'), ('Ореховая дуэль', 'nut-duel'),
+   ('Тест Тьюринга', 'turing-night')]:
+   page.locator('input').fill(query)
+   assert page.locator('article').count()==1,query
+   assert page.locator('article a').get_attribute('href')=='https://jam-'+slug+'.netlify.app'
+   assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   page.locator('input').fill('')
   print('passed',w,h)
  page.route("https://**",lambda route: route.fulfill(body="Game stub",content_type="text/html"))

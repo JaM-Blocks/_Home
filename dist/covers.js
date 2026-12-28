@@ -35,7 +35,273 @@ function drawCover(canvas, id) {
   const dark = "#17132c",
     gold = "#ffcf40",
     white = "#fff9e8";
+  // Pixel sprites shared by the cat games.
+  function kitten(x, y, fur, eye, flip = 1) {
+    function block(dx, dy, w, h, color) {
+      rect(x + (flip === 1 ? dx : -dx - w), y + dy, w, h, color);
+    }
+    block(-25, -13, 50, 26, dark);
+    block(-22, -16, 44, 32, dark);
+    for (let side of [-1, 1]) {
+      for (let j = 0; j < 5; j++) {
+        block(side === 1 ? 17 - j * 3 : -22, -27 + j * 3, 5 + j * 3, 4, dark);
+        if (j) block(side === 1 ? 20 - j * 3 : -20, -27 + j * 3, j * 3, 4, fur);
+      }
+    }
+    block(-22, -11, 44, 22, fur);
+    block(-19, -13, 38, 26, fur);
+    for (let dx of [-11, 10]) {
+      block(dx - 3, -6, 8, 10, eye);
+      block(dx, -6, 3, 8, dark);
+      block(dx - 2, -6, 3, 3, white);
+    }
+    block(-1, 3, 5, 3, "#ff8c9f");
+    block(1, 6, 2, 2, white);
+    for (let j of [-2, 3]) {
+      block(-31, j + 4, 13, 2, white);
+      block(19, j + 4, 13, 2, white);
+    }
+  }
+  function spark(x, y) {
+    rect(x - 4, y, 9, 1, white);
+    rect(x, y - 4, 1, 9, white);
+    rect(x - 1, y - 1, 3, 3, white);
+  }
   switch (id) {
+    case "cat-life": {
+      sky("#ffb988", "#fee7b5");
+      rect(82, 0, 100, 79, "#ad7070");
+      rect(86, 0, 92, 75, "#76d8f6");
+      cloud(95, 29);
+      cloud(137, 54);
+      rect(130, 0, 4, 75, white);
+      rect(86, 36, 92, 4, white);
+      rect(0, 79, 192, 29, "#b34460");
+      rect(0, 79, 192, 6, "#fe7690");
+      disc(62, 79, 21, dark);
+      kitten(62, 52, "#302845", "#91e56c");
+      for (let x of [43, 68]) rect(x, 80, 14, 8, white);
+      disc(131, 77, 15, "#e93278");
+      for (let i = 0; i < 10; i++) rect(119 + i * 2, 74 + i, 3, 3, "#ff99af");
+      rect(134, 89, 42, 3, "#e93278");
+      break;
+    }
+    case "cursed-waterpark":
+      sky("#101332", "#157595");
+      rect(0, 61, 192, 47, "#102e50");
+      for (let i = 0; i < 48; i++)
+        rect((i * 37) % 192, 63 + ((i * 19) % 45), (i % 9) + 3, 2, "#1a6380");
+      for (let x of [22, 59, 153]) rect(x, 14, 5, 56, "#0b1c3c");
+      for (let i = 0; i < 78; i++) {
+        let y = 14 + Math.round((43 * (1 - Math.cos((i * Math.PI) / 77))) / 2);
+        rect(8 + i, y, 9, 13, "#622557");
+        rect(8 + i, y, 9, 4, "#fe5880");
+      }
+      disc(120, 76, 28, "#090d24");
+      for (let x of [101, 127]) {
+        rect(x, 56, 12, 5, "#f32b58");
+        rect(x + 3, 57, 6, 3, "#ffe7ae");
+      }
+      rect(82, 70, 78, 32, "#102e50");
+      for (let j = 0; j < 7; j++) {
+        rect(97 + 7 * j, 72, 5, 4, white);
+        rect(98 + 7 * j, 76, 3, 3, white);
+      }
+      rect(87, 87, 68, 2, "#3bbbbd");
+      break;
+    case "cookie-paws":
+      sky("#f55c78", "#ffc189");
+      for (let i = 0; i < 12; i++) rect(i * 16, 70, 8, 38, "#ffdfaa");
+      disc(96, 59, 40, white);
+      disc(96, 59, 34, "#ecb3ac");
+      disc(96, 57, 28, "#90402e");
+      disc(96, 54, 27, "#f6a844");
+      disc(94, 52, 24, "#ffcb71");
+      for (const [x, y] of [
+        [83, 41],
+        [100, 39],
+        [108, 53],
+        [88, 58],
+        [102, 69],
+        [77, 53],
+      ])
+        disc(x, y, 4, "#71332c");
+      for (let side of [-1, 1]) {
+        const x = 96 + side * 61,
+          fur = side === 1 ? "#ff8026" : dark;
+        rect(side < 0 ? 0 : x, 49, 35, 23, fur);
+        disc(x, 60, 16, fur);
+        for (let i = -1; i <= 1; i++) disc(x + side * -12, 60 + i * 11, 7, fur);
+      }
+      spark(56, 24);
+      spark(127, 87);
+      break;
+    case "diez-vs-jasmine":
+      sky("#434ead", "#66dff4");
+      for (let i = 0; i < 108; i++)
+        rect(
+          111 - Math.floor(i / 3),
+          i,
+          121,
+          1,
+          i % 10 < 5 ? "#ec437d" : "#dc3a78",
+        );
+      for (let j = 0; j < 14; j++) rect(j * 16, 88, 15, 20, "#3e275d");
+      kitten(45, 53, "#322d46", "#9cf76c");
+      kitten(147, 53, "#d8864f", "#75f9ff", -1);
+      for (let j = 0; j < 10; j++) {
+        rect(98 - 2 * j, 19 + 4 * j, 14, 4, gold);
+        rect(98 - 2 * j, 19 + 4 * j, 4, 4, white);
+        rect(100 - 2 * j, 50 + 4 * j, 11, 4, gold);
+      }
+      rect(83, 51, 27, 6, gold);
+      break;
+    case "mosquito-chase":
+      sky("#181741", "#623a99");
+      stars(46);
+      disc(36, 28, 16, "#ffde72");
+      disc(43, 23, 14, "#2c2057");
+      kitten(32, 92, dark, "#c0f956");
+      for (let i = 0; i < 6; i++) rect(42 + 6 * i, 65 - 2 * i, 4, 2, white);
+      for (let i = 0; i < 2; i++) {
+        disc(92 + i * 17, 29 - i * 6, 10, "#6ee7f6");
+        for (let j = 0; j < 6; j++)
+          rect(88 + i * 18 + j * 2, 30 + j * 3 - i * 4, 10, 5, "#c2fff8");
+        rect(95 + i * 15, 61, 3, 13, dark);
+        rect(90 + i * 15, 72, 8, 3, dark);
+      }
+      disc(97, 54, 12, dark);
+      for (let i = 0; i < 3; i++) rect(92 + 7 * i, 45, 4, 18, gold);
+      disc(118, 50, 14, "#ed5688");
+      disc(123, 46, 8, white);
+      disc(126, 46, 4, dark);
+      rect(129, 53, 24, 3, dark);
+      for (let [x, y] of [
+        [167, 54],
+        [74, 28],
+        [140, 81],
+      ]) {
+        disc(x, y, 6, gold);
+        spark(x, y);
+      }
+      break;
+    case "lava-jump":
+      sky("#116ac3", "#98edff");
+      cloud(12, 21);
+      cloud(115, 37);
+      for (let j = 0; j < 18; j++)
+        rect(j * 12, 74 - ((j * 19) % 28), 12, 57, "#6e749b");
+      rect(0, 85, 192, 23, "#ed3327");
+      for (let i = 0; i < 53; i++)
+        rect(
+          (i * 31) % 192,
+          84 + ((i * 7) % 23),
+          8,
+          3,
+          i % 4 ? "#ff781d" : "#ffdc46",
+        );
+      for (let i = 0; i < 4; i++) {
+        const x = i * 52 - 3,
+          y = 70 - i * 10;
+        platform(x, y, 38);
+        rect(x, y, 38, 4, ["#fa5094", gold, "#80ed7a", "#9454d8"][i]);
+      }
+      rect(166, 12, 3, 28, dark);
+      rect(169, 12, 13, 9, "#f23555");
+      rect(77, 23, 14, 13, dark);
+      rect(85, 26, 6, 6, white);
+      rect(78, 36, 12, 9, "#6038be");
+      rect(73, 35, 5, 4, dark);
+      rect(90, 31, 5, 7, dark);
+      rect(73, 43, 9, 5, dark);
+      rect(87, 41, 9, 5, dark);
+      break;
+    case "big-concert":
+      sky("#1c123c", "#ad296f");
+      for (let j = 0; j < 85; j++) {
+        rect(
+          20 + j - Math.floor(j / 3),
+          j,
+          10 + Math.floor(j * 0.7),
+          1,
+          "#fdebb444",
+        );
+        rect(145 - j, j, 14 + Math.floor(j * 0.6), 1, "#f09feb44");
+      }
+      stars(33);
+      for (let x = 0; x < 192; x += 15) disc(x, 105 - (x % 9), 11, dark);
+      disc(97, 70, 21, "#ef8522");
+      disc(97, 68, 20, gold);
+      disc(97, 65, 10, "#863355");
+      rect(83, 18, 24, 46, "#863355");
+      rect(77, 18, 12, 54, gold);
+      rect(78, 19, 3, 47, "#fff39c");
+      rect(65, 13, 21, 8, gold);
+      rect(56, 15, 12, 6, dark);
+      for (let i = 0; i < 4; i++) disc(89, 31 + 9 * i, 4, white);
+      for (let i = 0; i < 10; i++)
+        rect(97 + i, 42 + i * 2, 36 - 2 * i, 3, gold);
+      rect(95, 40, 40, 6, "#fff39c");
+      rect(97, 39, 36, 4, "#aa4925");
+      for (const x of [44, 146]) {
+        const y = x === 44 ? 61 : 31;
+        disc(x, y, 5, white);
+        rect(x + 3, y - 17, 3, 17, white);
+        rect(x + 5, y - 17, 8, 4, white);
+      }
+      spark(123, 70);
+      spark(64, 39);
+      break;
+    case "nut-duel":
+      sky("#ffc682", "#fff3b9");
+      for (let i = 0; i < 2; i++) {
+        let x = 57 + i * 78,
+          c = i ? "#2360bb" : "#ec424d";
+        disc(x, 55, 34, c);
+        disc(x, 55, 30, white);
+        disc(x, 57, 20, "#96432c");
+        disc(x, 56, 17, "#ed963c");
+        rect(x - 3, 73, 6, 6, "#974629");
+        rect(x - 7, 50, 5, 18, "#ffc867");
+        rect(x - 2, 28, 5, 11, "#602635");
+        rect(x - 16, 35, 32, 14, "#7f351f");
+        rect(x - 21, 42, 42, 9, "#592332");
+        for (let j = 0; j < 4; j++) rect(x - 15 + 8 * j, 40, 5, 4, "#b76433");
+        for (let j = -1; j < 2; j++) {
+          let h = x + 19 * j;
+          disc(h - 3, 12, 4, c);
+          disc(h + 3, 12, 4, c);
+          for (let k = 0; k < 4; k++)
+            rect(h - 6 + 2 * k, 14 + 2 * k, 13 - 4 * k, 2, c);
+        }
+      }
+      spark(96, 55);
+      break;
+    case "turing-night":
+      sky("#271035", "#64568b");
+      stars(36);
+      rect(0, 88, 192, 20, "#160d29");
+      rect(87, 71, 18, 16, dark);
+      rect(75, 84, 42, 4, dark);
+      rect(48, 15, 96, 60, dark);
+      rect(51, 18, 90, 54, "#827baf");
+      rect(54, 21, 84, 46, "#0c2434");
+      for (let i = 0; i < 10; i++) rect(54, 22 + i * 5, 84, 1, "#173346");
+      for (let x of [78, 106]) rect(x, 33, 7, 13, "#50ffcd");
+      rect(81, 50, 4, 4, "#50ffcd");
+      rect(106, 50, 4, 4, "#50ffcd");
+      rect(85, 54, 21, 4, "#50ffcd");
+      rect(128, 69, 7, 2, "#50ffcd");
+      rect(65, 93, 61, 6, "#736595");
+      rect(149, 76, 15, 6, "#ff998c");
+      rect(151, 71, 11, 7, "#ff4949");
+      rect(146, 82, 21, 6, dark);
+      rect(23, 69, 18, 19, white);
+      rect(39, 73, 8, 10, white);
+      rect(39, 75, 5, 5, dark);
+      for (let j = 0; j < 6; j++)
+        rect(29 + (j % 2) * 3, 64 - j * 3, 4, 3, "#a09ab8");
+      break;
     case "floor-is-lava":
       sky("#4c174e", "#ff651a");
       for (let i = 0; i < 12; i++) {
