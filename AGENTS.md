@@ -2,9 +2,9 @@
 
 ## Scope and ownership
 
-This repository, JaM-Quests/_Home, contains the homepage and shared project guidance. Read this file before development. When working in a separate game checkout, retrieve this file from _Home on main and read the game's own instructions too. These instructions are not automatically inherited by sibling repositories.
+This repository, JaM-Blocks/_Home, contains the homepage and shared project guidance. Read this file before development. When working in a separate game checkout, retrieve this file from _Home on main and read the game's own instructions too. These instructions are not automatically inherited by sibling repositories.
 
-- GitHub organization: JaM-Quests. Git is the source of truth for code.
+- GitHub organization: JaM-Blocks. Git is the source of truth for code.
 - Netlify team: Kathelix. Use Netlify for deployment state and production URLs.
 - Production branch: main. Use Git integration for continuous deployment.
 - Keep one repository and one Netlify project per game. Use lowercase kebab-case for new games. Reserve the leading underscore for meta repositories such as _Home.
@@ -24,6 +24,8 @@ This repository, JaM-Quests/_Home, contains the homepage and shared project guid
 8. Report repository, version, commit SHA, production URL, changes, checks and limitations. Distinguish committed, building, published, failed and unverified. If a necessary operation is unavailable, ask only for the missing one-time step. Never claim an untested result.
 
 ## Game design and releases
+
+- For every new game and every update, including requests in older single-language chats, read [BILINGUAL.md](BILINGUAL.md) from main first. Start from the latest released source and merge newer private edits. Translate every changed label and prompt in English and Russian before playtesting. Keep optional Read aloud off by default. Check both modes and mid-round switching. A game update must preserve the stable ID and use a newer version.
 
 - Prioritize iPhone and iPad Safari, desktop Chrome and Safari. Support responsive layouts, safe areas, accessible controls and simultaneous touches where needed.
 - Limit selection and scrolling suppression to gameplay controls. Avoid accidental navigation without blocking ordinary page scrolling.

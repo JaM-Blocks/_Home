@@ -1,0 +1,8 @@
+{
+  "name": "jam-language-checks",
+  "private": true,
+  "dependencies": {
+    "acorn": "8.19.2",
+    "parse5": "8.1.1"
+  }
+}
