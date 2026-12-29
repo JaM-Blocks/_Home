@@ -21,7 +21,7 @@ Jam.define({
   both: ["English & Russian", "Русский и английский"],
   ruOnly: ["Russian only", "Только русский"],
   intro: [
-    "Choose English games to play in English. Tap a heart to save a favourite.",
+    "Choose a game to play in English. Tap a heart to save a favourite.",
     "Выбери игру. Нажми на сердечко, чтобы добавить её в избранное.",
   ],
   Arcade: ["Arcade", "Аркада"],

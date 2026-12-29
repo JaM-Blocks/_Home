@@ -16,19 +16,19 @@ with sync_playwright() as p:
   page.locator('article button').first.tap()
   page.get_by_text('Show all games').tap()
   page.locator('input').fill('Тыква')
-  assert page.locator('article a').get_attribute('href')=='https://tykva-v-basseyne.netlify.app'
+  assert page.locator('article a').get_attribute('href')=='https://tykva-v-basseyne.netlify.app/?lang=en&read=0'
   page.locator('input').fill('Затопленный лабиринт')
-  assert page.locator('article a').get_attribute('href')=='https://flooded-maze.netlify.app'
+  assert page.locator('article a').get_attribute('href')=='https://flooded-maze.netlify.app/?lang=en&read=0'
   page.locator('input').fill('Весёлый лифт')
-  assert page.locator('article a').get_attribute('href')=='https://funny-elevator.netlify.app'
+  assert page.locator('article a').get_attribute('href')=='https://funny-elevator.netlify.app/?lang=en&read=0'
   page.locator('input').fill('Funny Elevator')
   assert page.locator('article').count()==1
-  assert page.locator('article a').get_attribute('href')=='https://funny-elevator.netlify.app'
+  assert page.locator('article a').get_attribute('href')=='https://funny-elevator.netlify.app/?lang=en&read=0'
   assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   for query in ['Больница призраков', 'Больница с призраками', 'Hospital Ghost Escape']:
    page.locator('input').fill(query)
    assert page.locator('article').count()==1
-   assert page.locator('article a').get_attribute('href')=='https://hospital-ghost-escape.netlify.app'
+   assert page.locator('article a').get_attribute('href')=='https://hospital-ghost-escape.netlify.app/?lang=en&read=0'
    assert page.locator('article small').inner_text()=='Horror'
    assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   for query, slug in [
@@ -39,22 +39,22 @@ with sync_playwright() as p:
    ('Тест Тьюринга', 'turing-night')]:
    page.locator('input').fill(query)
    assert page.locator('article').count()==1,query
-   assert page.locator('article a').get_attribute('href')=='https://jam-'+slug+'.netlify.app'
+   assert page.locator('article a').get_attribute('href')=='https://jam-'+slug+'.netlify.app/?lang=en&read=0'
    assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   page.locator('input').fill('')
   print('passed',w,h)
  page.locator('#english').tap()
- assert page.locator('article').count()==3
- assert page.locator('article .both').count()==3
+ assert page.locator('article').count()==page.evaluate("games.length")
+ assert page.locator('article .both').count()==page.evaluate("games.length")
  page.locator('[data-lang=ru]').tap()
  assert page.get_by_text('Змеи и лестницы',exact=True).is_visible()
  assert 'lang=ru' in page.locator('article a').first.get_attribute('href')
  page.locator('[data-lang=en]').tap()
  page.get_by_text('All games',exact=True).tap()
- assert page.get_by_text('Russian only',exact=True).count()==18
+ assert page.get_by_text('Russian only',exact=True).count()==0
  page.route("https://**",lambda route: route.fulfill(body="Game stub",content_type="text/html"))
  page.locator("article a").first.tap()
- page.wait_for_url("https://snakes-and-ladders-fun.netlify.app/?lang=en&read=0")
+ page.wait_for_url("https://jam-quests-floor-is-lava.netlify.app/?lang=en&read=0")
  page.go_back()
  page.get_by_text("Recent",exact=True).tap()
  assert page.locator("article").count()==1
