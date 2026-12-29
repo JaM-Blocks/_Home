@@ -68,7 +68,6 @@ def run(browser, w, h):
     for slug in pilots:
         if p.url != home:
             p.goto(home)
-        press("#english")
         url = p.evaluate("(id)=>games.find(g=>g.id===id).url", slug)
         link = 'article a[href^="'+url+'"]'
         assert p.locator(link).get_attribute("href") == url+"/?lang=en&read=1"

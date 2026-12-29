@@ -5,7 +5,6 @@ Jam.define({
   all: ["All games", "Все игры"],
   saved: ["Favourites", "Избранное"],
   recent: ["Recent", "Недавние"],
-  english: ["English games", "На английском"],
   show: ["Show all games", "Показать все игры"],
   empty: ["No matching games.", "Игры не найдены."],
   saveHint: [
@@ -62,15 +61,12 @@ function render() {
     mode === 2 ? recent.map((id) => games.find((g) => g.id === id)) : games
   ).filter(
     (g) =>
-      (mode !== 3 || bilingual(g)) &&
       (mode !== 1 || favourites.includes(g.id)) &&
       [g.title, g.ru, g.genre, t(g.genre), g.id, ...(g.aliases || [])]
         .join(" ")
         .toLowerCase()
         .includes(q),
   );
-  if (mode === 0 && Jam.language === "en")
-    list.sort((a, b) => Number(!!bilingual(b)) - Number(!!bilingual(a)));
   tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === mode)));
   $("section").replaceChildren();
   $("#empty").hidden = !!list.length;

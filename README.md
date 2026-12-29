@@ -35,7 +35,7 @@ Before releasing, check small phones, landscape phones, tablets and laptops. Tes
 
 ## Languages and read aloud
 
-The language switch and the Read aloud button are independent preferences. The defaults are the browser language (Russian or English, with English as fallback) and silent narration. Links to bilingual games carry `lang=en|ru` and `read=0|1`. Every site remembers these on its own origin. Player names, search terms and favourites stay out of URLs. In English, bilingual games appear first. The English games tab filters the list without changing stored favourites.
+The language switch and the Read aloud button are independent preferences. The defaults are the browser language (Russian or English, with English as fallback) and silent narration. Links to bilingual games carry `lang=en|ru` and `read=0|1`. Every site remembers these on its own origin. Player names, search terms and favourites stay out of URLs. Both languages share the same three lists — All games, Favourites and Recent.
 
 Use `languages: ["en", "ru"]` only after verifying both modes on the game's live site. Entries without this field keep their original URLs and are labelled Russian only. Keep the existing game IDs, English and Russian names, genre, aliases and version.
 

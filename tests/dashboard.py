@@ -9,7 +9,13 @@ with sync_playwright() as p:
  page.goto(Path('dist/index.html').resolve().as_uri())
  for w,h in [(320,568),(390,844),(412,915),(844,390),(768,1024),(1024,768),(1366,768),(1440,900)]:
   page.set_viewport_size(dict(width=w,height=h))
-  assert page.locator('article').count()==page.evaluate('games.length') and page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,errors)
+  for lang, labels in [('ru', ['Все игры', 'Избранное', 'Недавние']), ('en', ['All games', 'Favourites', 'Recent'])]:
+   page.locator(f'[data-lang={lang}]').tap()
+   tabs = page.locator('nav button')
+   assert tabs.all_inner_texts() == labels, (w, lang)
+   assert tabs.evaluate_all('buttons => buttons.every(b => b.offsetTop === buttons[0].offsetTop && b.scrollWidth <= b.clientWidth)'), (w, lang)
+   assert page.locator('article').count() == page.evaluate('games.length'), (w, lang)
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (w, lang, errors)
   page.locator('article button').first.tap()
   page.get_by_text('Favourites',exact=True).tap()
   assert page.locator('article').count()==1
@@ -43,8 +49,6 @@ with sync_playwright() as p:
    assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   page.locator('input').fill('')
   print('passed',w,h)
- page.locator('#english').tap()
- assert page.locator('article').count()==page.evaluate("games.length")
  assert page.locator('article .both').count()==page.evaluate("games.length")
  page.locator('[data-lang=ru]').tap()
  assert page.get_by_text('Змеи и лестницы',exact=True).is_visible()
