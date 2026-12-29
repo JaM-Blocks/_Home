@@ -22,6 +22,8 @@ const games = [
   },
   {
     id: "snakes-and-ladders",
+    version: "1.9.0",
+    languages: ["en", "ru"],
     url: "https://snakes-and-ladders-fun.netlify.app",
     title: "Snakes & Ladders",
     ru: "Змеи и лестницы",
@@ -29,6 +31,8 @@ const games = [
   },
   {
     id: "super-parkour-builder",
+    version: "1.1.0",
+    languages: ["en", "ru"],
     url: "https://super-parkour-builder.netlify.app",
     title: "Parkour Builder",
     ru: "Строитель паркура",
@@ -43,6 +47,8 @@ const games = [
   },
   {
     id: "three-jugs",
+    version: "1.1.0",
+    languages: ["en", "ru"],
     url: "https://three-jugs.netlify.app",
     title: "Three Jugs",
     ru: "Три кувшина",

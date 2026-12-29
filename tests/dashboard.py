@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as p:
  b=getattr(p,os.getenv('BROWSER','chromium')).launch(executable_path=os.getenv('BROWSER_PATH'))
- page=b.new_page(has_touch=True)
+ page=b.new_page(has_touch=True,locale='en-GB')
  errors=[]
  page.on('pageerror',lambda e: errors.append(str(e)))
  page.goto(Path('dist/index.html').resolve().as_uri())
@@ -29,7 +29,7 @@ with sync_playwright() as p:
    page.locator('input').fill(query)
    assert page.locator('article').count()==1
    assert page.locator('article a').get_attribute('href')=='https://hospital-ghost-escape.netlify.app'
-   assert page.locator('article small').inner_text()=='Horror · Больница призраков'
+   assert page.locator('article small').inner_text()=='Horror'
    assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   for query, slug in [
    ('Жизнь кота', 'cat-life'), ('Проклятый аквапарк', 'cursed-waterpark'),
@@ -43,9 +43,18 @@ with sync_playwright() as p:
    assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   page.locator('input').fill('')
   print('passed',w,h)
+ page.locator('#english').tap()
+ assert page.locator('article').count()==3
+ assert page.locator('article .both').count()==3
+ page.locator('[data-lang=ru]').tap()
+ assert page.get_by_text('Змеи и лестницы',exact=True).is_visible()
+ assert 'lang=ru' in page.locator('article a').first.get_attribute('href')
+ page.locator('[data-lang=en]').tap()
+ page.get_by_text('All games',exact=True).tap()
+ assert page.get_by_text('Russian only',exact=True).count()==18
  page.route("https://**",lambda route: route.fulfill(body="Game stub",content_type="text/html"))
  page.locator("article a").first.tap()
- page.wait_for_url("https://jam-quests-floor-is-lava.netlify.app/")
+ page.wait_for_url("https://snakes-and-ladders-fun.netlify.app/?lang=en&read=0")
  page.go_back()
  page.get_by_text("Recent",exact=True).tap()
  assert page.locator("article").count()==1

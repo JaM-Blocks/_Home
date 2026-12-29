@@ -204,7 +204,36 @@
         padding: 10px 12px;
       }
     }
+    .bar input { min-width:0; flex:1; max-width:440px; margin:0 auto; }
+    .line, .line nav {flex-wrap:wrap}
+    .bar .jam-options { margin-left:auto; }
+    .bar a {white-space:nowrap; flex:none}
+    small {line-height:1.45}
+    .language-tag {
+      display:inline-block; font-size:12px; font-weight:650; color:#615976;
+      background:#eeedf6; padding:3px 8px; border-radius:7px; margin:7px 3px 0;
+    }
+    .language-tag.both {color:#42349e;background:#e8e4ff}
+    button#english[aria-pressed=true] {background:#5842dd}
+    @media(max-width:750px){
+      .bar{flex-wrap:wrap;height:auto;gap:12px 4px;padding-block:12px}
+      .bar input{order:3;flex:0 0 100%;width:100%;max-width:none}
+      .line nav button {flex-grow:1}
+    }
+    @media(max-width:400px){
+      .bar .jam-options button[data-read] {padding-inline:7px;gap:4px}
+      .bar .jam-options button[data-read] i {display:none}
+      .bar .jam-options button[data-lang] {min-width:36px}
+      header a {font-size:20px;gap:5px}
+      .line nav {display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+    }
+    @media(max-width:338px){
+      header a {font-size:17px}
+      .bar .jam-options button[data-read] svg {display:none}
+    }
   </style>
+  <link rel="stylesheet" href="jam.css">
+  <script src="jam.js"></script>
   <header>
     <div class="bar">
       <a href="./"><b>JaM</b> Blocks</a
@@ -213,20 +242,22 @@
         aria-label="Search games"
         placeholder="Search games"
       />
+      <div class="jam-options"></div>
     </div>
   </header>
   <main>
     <div class="line">
-      <h1>Game library</h1>
-      <nav aria-label="Game lists">
-        <button aria-pressed="true">All games</button
-        ><button aria-pressed="false">Favourites</button
-        ><button aria-pressed="false">Recent</button>
+      <h1 data-jam="library">Game library</h1>
+      <nav data-jam-label="lists" aria-label="Game lists">
+        <button data-jam="all" aria-pressed="true">All games</button
+        ><button data-jam="saved" aria-pressed="false">Favourites</button
+        ><button data-jam="recent" aria-pressed="false">Recent</button>
+        <button id="english" aria-pressed="false" data-jam="english">English games</button>
       </nav>
     </div>
-    <section aria-label="Games"></section>
-    <div id="empty" hidden><span></span><button>Show all games</button></div>
-    <footer>Made by Johnnie &amp; Millie · JaM Blocks v1.2.0</footer>
+    <section data-jam-label="library" aria-label="Games"></section>
+    <div id="empty" hidden><span></span><button data-jam="show">Show all games</button></div>
+    <footer><span data-jam="credit">Made by Johnnie &amp; Millie</span> · JaM Blocks v1.3.0</footer>
   </main>
   <script src="games.js"></script>
   <script src="covers.js"></script>

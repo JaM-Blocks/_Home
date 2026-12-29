@@ -33,6 +33,12 @@ Before releasing, check small phones, landscape phones, tablets and laptops. Tes
 
 [netlify.toml](netlify.toml) sets the publish directory to dist. Connect the repository to the Kathelix team on Netlify using main and no build command. Verify the published SHA after each release. The GitHub repository name and Netlify site name are independent.
 
-## Possible next steps
+## Languages and read aloud
 
-Use opt-in metadata in game repositories to automate catalogue updates, with a reviewed fallback if a game is unavailable. Keep the public brand independent of the GitHub organization name.
+The language switch and the Read aloud button are independent preferences. The defaults are the browser language (Russian or English, with English as fallback) and silent narration. Links to bilingual games carry `lang=en|ru` and `read=0|1`. Every site remembers these on its own origin. Player names, search terms and favourites stay out of URLs. In English, bilingual games appear first. The English games tab filters the list without changing stored favourites.
+
+Use `languages: ["en", "ru"]` only after verifying both modes on the game's live site. Entries without this field keep their original URLs and are labelled Russian only during the pilot. Keep the existing game IDs, English and Russian names, genre, aliases and version.
+
+[dist/jam.js](dist/jam.js) and [dist/jam.css](dist/jam.css) are the reference controls. Each pilot ships its own identical copies and a local messages.js with English and Russian string pairs. This allows standalone play without loading remote code. Keep the files together in future game packages. Narration uses browser speech synthesis after a gesture and prefers an installed voice. Prompts remain visible without speech.
+
+With the pilot game repositories checked out next to this one, run `node tests/languages.cjs` to check translations and shared files, then `python3 tests/pilot.py` to exercise the games. For production verification run `LIVE=1 python3 tests/pilot.py`. The tests use isolated profiles and a speech stub to check language, prompts, mid-round switching and game state. Test the actual voice and volume on a physical device separately.
