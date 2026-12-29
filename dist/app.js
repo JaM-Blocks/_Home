@@ -17,7 +17,6 @@ Jam.define({
   ],
   favourite: ["Favourite {title}", "В избранное — {title}"],
   credit: ["Made by Johnnie & Millie", "Авторы — Джонни и Милли"],
-  both: ["English & Russian", "Русский и английский"],
   ruOnly: ["Russian only", "Только русский"],
   intro: [
     "Choose a game to play in English. Tap a heart to save a favourite.",
@@ -81,11 +80,15 @@ function render() {
       '<a><canvas width="192" height="108" aria-hidden="true"></canvas><strong></strong><small></small></a><button></button>';
     const link = card.querySelector("a"),
       heart = card.querySelector("button");
-    link.href = bilingual(g) ? Jam.link(g.url) : g.url;
-    const tag = document.createElement("span");
-    tag.className = "language-tag" + (bilingual(g) ? " both" : "");
-    tag.textContent = t(bilingual(g) ? "both" : "ruOnly");
-    link.append(tag);
+    if (bilingual(g)) {
+      link.href = Jam.link(g.url);
+    } else {
+      link.href = g.url;
+      const tag = document.createElement("span");
+      tag.className = "language-tag";
+      tag.textContent = t("ruOnly");
+      link.append(tag);
+    }
     link.querySelector("strong").textContent = titleFor(g);
     link.querySelector("small").textContent = t(g.genre);
     link.onclick = () => {

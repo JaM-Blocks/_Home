@@ -15,6 +15,8 @@ with sync_playwright() as p:
    assert tabs.all_inner_texts() == labels, (w, lang)
    assert tabs.evaluate_all('buttons => buttons.every(b => b.offsetTop === buttons[0].offsetTop && b.scrollWidth <= b.clientWidth)'), (w, lang)
    assert page.locator('article').count() == page.evaluate('games.length'), (w, lang)
+   assert page.locator('article .language-tag').count() == 0, (w, lang)
+   assert page.locator(f'article a[href$="?lang={lang}&read=0"]').count() == page.evaluate('games.length'), (w, lang)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (w, lang, errors)
   page.locator('article button').first.tap()
   page.get_by_text('Favourites',exact=True).tap()
@@ -49,7 +51,6 @@ with sync_playwright() as p:
    assert page.evaluate("document.querySelector('article canvas').getContext('2d').getImageData(96,43,1,1).data[3]")==255
   page.locator('input').fill('')
   print('passed',w,h)
- assert page.locator('article .both').count()==page.evaluate("games.length")
  page.locator('[data-lang=ru]').tap()
  assert page.get_by_text('Змеи и лестницы',exact=True).is_visible()
  assert 'lang=ru' in page.locator('article a').first.get_attribute('href')
